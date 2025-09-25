@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSmart - Bimbel Online Terpercaya</title>
+    
+    <!-- 
+    CARA MENGGANTI ASET:
+    1. Logo: Ganti SVG di header dengan logo sekolah Anda
+    2. Poster Hero: Ganti SVG di hero section dengan ilustrasi yang diinginkan
+    3. Form bersifat statis - perlu endpoint server untuk memproses data pendaftaran
+    -->
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #f59e0b;
+            --accent-color: #10b981;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --border-radius: 0.5rem;
+            --container-max-width: 1100px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+        }
+
+        .container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+        }
+
+        .site-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-illustration {
+            text-align: center;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Pricing */
+        .pricing {
+            background-color: var(--bg-light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid var(--primary-color);
+        }
+
+        .pricing-card.featured::before {
+            content: "PALING POPULER";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .package-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .package-price {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .package-price .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .package-price .period {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .package-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .package-features li:last-child {
+            border-bottom: none;
+        }
+
+        .package-features li::before {
+            content: "✓";
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .package-button {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .package-button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Form */
+        .form-section {
+            background-color: var(--bg-light);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Schedule Table */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .schedule-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .schedule-table tr:hover {
+            background-color: var(--bg-light);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--bg-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: """;
+            font-size: 4rem;
+            color: var(--primary-color);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        .testimonial-text {
+            margin-bottom: 1rem;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .footer-section p,
+        .footer-section li {
+            margin-bottom: 0.5rem;
+            color: #d1d5db;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+            color: #d1d5db;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 0.5rem;
+            }
+
+            section {
+                padding: 2rem 0;
+            }
+
+            .hero {
+                padding: 2rem 0;
+            }
+
+            .hero-text h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <svg class="logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo EduSmart">
+                        <rect width="40" height="40" rx="8" fill="#2563eb"/>
+                        <path d="M12 14h16v2H12v-2zm0 5h16v2H12v-2zm0 5h12v2H12v-2z" fill="white"/>
+                        <circle cx="30" cy="10" r="4" fill="#f59e0b"/>
+                    </svg>
+                    <div class="site-name">EduSmart</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#fitur">Fitur</a></li>
+                        <li><a href="#paket">Paket</a></li>
+                        <li><a href="#jadwal">Jadwal</a></li>
+                        <li><a href="#daftar">Daftar</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Bimbingan Belajar Online Terpercaya</h1>
+                    <p>Tingkatkan prestasi akademik dengan metode pembelajaran interaktif dan guru berpengalaman. Belajar kapan saja, di mana saja!</p>
+                    <a href="#daftar" class="cta-button">Daftar Sekarang</a>
+                </div>
+                <div class="hero-illustration">
+                    <svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" alt="Ilustrasi pembelajaran online">
+                        <rect width="400" height="300" rx="20" fill="#f0f9ff"/>
+                        <rect x="50" y="50" width="300" height="200" rx="15" fill="white"/>
+                        <rect x="70" y="70" width="260" height="15" rx="7.5" fill="#e5e7eb"/>
+                        <rect x="70" y="100" width="200" height="10" rx="5" fill="#e5e7eb"/>
+                        <rect x="70" y="120" width="180" height="10" rx="5" fill="#e5e7eb"/>
+                        <circle cx="320" cy="80" r="25" fill="#2563eb"/>
+                        <path d="M310 80l8 5-8 5v-10z" fill="white"/>
+                        <rect x="70" y="160" width="260" height="60" rx="10" fill="#f3f4f6"/>
+                        <circle cx="100" cy="190" r="15" fill="#10b981"/>
+                        <path d="M95 190l4 3 6-8" stroke="white" stroke-width="2" fill="none"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="fitur">
+        <div class="container">
+            <h2 class="section-title">Mengapa Memilih EduSmart?</h2>
+            <p class="section-subtitle">Kami menyediakan layanan bimbingan belajar online dengan berbagai keunggulan untuk mendukung kesuksesan akademik Anda</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="30" height="30" fill="white" viewBox="0 0 24 24" aria-label="Guru Berkualitas">
+                            <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2M21 9V7L12 2L3 7V9C3 14.55 6.84 19.74 12 21C17.16 19.74 21 14.55 21 9Z"/>
+                        </svg>
+                    </div>
+                    <h3>Guru Berkualitas</h3>
+                    <p>Tenaga pengajar berpengalaman dengan kualifikasi terbaik dan metode mengajar yang efektif</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="30" height="30" fill="white" viewBox="0 0 24 24" aria-label="Jadwal Fleksibel">
+                            <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.9L16.2,16.2Z"/>
+                        </svg>
+                    </div>
+                    <h3>Jadwal Fleksibel</h3>
+                    <p>Atur waktu belajar sesuai kebutuhan Anda dengan berbagai pilihan jadwal yang tersedia</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="30" height="30" fill="white" viewBox="0 0 24 24" aria-label="Materi Lengkap">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                        </svg>
+                    </div>
+                    <h3>Materi Lengkap</h3>
+                    <p>Modul pembelajaran komprehensif dengan video, latihan soal, dan bank soal terlengkap</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="30" height="30" fill="white" viewBox="0 0 24 24" aria-label="Live Interactive">
+                            <path d="M17,10.5V7A1,1 0 0,0 16,6H4A1,1 0 0,0 3,7V17A1,1 0 0,0 4,18H16A1,1 0 0,0 17,17V13.5L21,17.5V6.5L17,10.5Z"/>
+                        </svg>
+                    </div>
+                    <h3>Live Interactive</h3>
+                    <p>Kelas online secara real-time dengan interaksi langsung bersama guru dan sesama siswa</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="30" height="30" fill="white" viewBox="0 0 24 24" aria-label="Progress Tracking">
+                            <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+                        </svg>
+                    </div>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor perkembangan belajar dengan laporan detail dan analisis hasil evaluasi</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="30" height="30" fill="white" viewBox="0 0 24 24" aria-label="Support 24/7">
+                            <path d="M12,1C18.1,1 23,5.9 23,12C23,18.1 18.1,23 12,23C5.9,23 1,18.1 1,12C1,5.9 5.9,1 12,1M15.68,4C14.06,4 12.61,4.64 11.61,5.64L10.9,6.35C10.2,7.05 9.4,7.4 8.5,7.4C7.15,7.4 6.04,6.29 6.04,4.94C6.04,3.59 7.15,2.48 8.5,2.48C9.4,2.48 10.2,2.83 10.9,3.53L11.61,4.24C12.61,5.24 14.06,5.88 15.68,5.88C17.03,5.88 18.14,4.77 18.14,3.42C18.14,2.07 17.03,0.96 15.68,0.96"/>
+                        </svg>
+                    </div>
+                    <h3>Support 24/7</h3>
+                    <p>Tim support siap membantu Anda kapan saja untuk memastikan pengalaman belajar yang optimal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="paket" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Pilih Paket Belajar</h2>
+            <p class="section-subtitle">Dapatkan akses pembelajaran terbaik dengan harga yang terjangkau sesuai kebutuhan Anda</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="package-name">Basic</div>
+                    <div class="package-price">
+                        <span class="price">Rp 199K</span>
+                        <div class="period">/bulan</div>
+                    </div>
+                    <ul class="package-features">
+                        <li>5 Mata Pelajaran</li>
+                        <li>Video Pembelajaran</li>
+                        <li>Bank Soal Dasar</li>
+                        <li>Forum Diskusi</li>
+                        <li>Support Email</li>
+                    </ul>
+                    <button class="package-button">Daftar Basic</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="package-name">Pro</div>
+                    <div class="package-price">
+                        <span class="price">Rp 399K</span>
+                        <div class="period">/bulan</div>
+                    </div>
+                    <ul class="package-features">
+                        <li>Semua Mata Pelajaran</li>
+                        <li>Live Class 2x/minggu</li>
+                        <li>Bank Soal Lengkap</li>
+                        <li>Try Out Online</li>
+                        <li>Konsultasi 1-on-1</li>
+                        <li>Progress Report</li>
+                        <li>Support WhatsApp</li>
+                    </ul>
+                    <button class="package-button">Daftar Pro</button>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="package-name">Premium</div>
+                    <div class="package-price">
+                        <span class="price">Rp 699K</span>
+                        <div class="period">/bulan</div>
+                    </div>
+                    <ul class="package-features">
+                        <li>Semua Fitur Pro</li>
+                        <li>Live Class Unlimited</li>
+                        <li>Private Tutor</li>
+                        <li>Analisis Mendalam</li>
+                        <li>Bimbingan Karir</li>
+                        <li>Akses Selamanya</li>
+                        <li>Priority Support</li>
+                    </ul>
+                    <button class="package-button">Daftar Premium</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="daftar" class="form-section">
+        <div class="container">
+            <h2 class="section-title">Daftar Sekarang</h2>
+            <p class="section-subtitle">Mulai perjalanan belajar Anda bersama EduSmart dan raih prestasi terbaik</p>
+            
+            <div class="form-container">
+                <form method="post" action="#">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Nomor HP</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jenjang">Jenjang Pendidikan</label>
+                        <select id="jenjang" name="jenjang" required>
+                            <option value="">Pilih Jenjang</option>
+                            <option value="sd">SD (Kelas 4-6)</option>
+                            <option value="smp">SMP (Kelas 7-9)</option>
+                            <option value="sma-ipa">SMA IPA</option>
+                            <option value="sma-ips">SMA IPS</option>
+                            <option value="sma-bahasa">SMA Bahasa</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paket">Paket Belajar</label>
+                        <select id="paket" name="paket" required>
+                            <option value="">Pilih Paket</option>
+                            <option value="basic">Basic - Rp 199K/bulan</option>
+                            <option value="pro">Pro - Rp 399K/bulan</option>
+                            <option value="premium">Premium - Rp 699K/bulan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="catatan">Catatan/Komentar (Opsional)</label>
+                        <textarea id="catatan" name="catatan" placeholder="Ceritakan tujuan belajar atau kebutuhan khusus Anda..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button">Daftar Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="jadwal">
+        <div class="container">
+            <h2 class="section-title">Jadwal Kelas Live</h2>
+            <p class="section-subtitle">Jadwal kelas online interaktif dengan guru berpengalaman setiap minggunya</p>
+            
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Hari</th>
+                        <th>Waktu</th>
+                        <th>Mata Pelajaran</th>
+                        <th>Guru</th>
+                        <th>Jenjang</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Senin</td>
+                        <td>19:00 - 20:30</td>
+                        <td>Matematika</td>
+                        <td>Budi Santoso, M.Pd</td>
+                        <td>SMA</td>
+                    </tr>
+                    <tr>
+                        <td>Selasa</td>
+                        <td>19:00 - 20:30</td>
+                        <td>Bahasa Inggris</td>
+                        <td>Sarah Johnson, M.A</td>
+                        <td>SMP/SMA</td>
+                    </tr>
+                    <tr>
+                        <td>Rabu</td>
+                        <td>19:00 - 20:30</td>
+                        <td>Fisika</td>
+                        <td>Dr. Ahmad Fauzi</td>
+                        <td>SMA</td>
+                    </tr>
+                    <tr>
+                        <td>Kamis</td>
+                        <td>19:00 - 20:30</td>
+                        <td>Kimia</td>
+                        <td>Siti Nurhaliza, M.Si</td>
+                        <td>SMA</td>
+                    </tr>
+                    <tr>
+                        <td>Jumat</td>
+                        <td>19:00 - 20:30</td>
+                        <td>Biologi</td>
+                        <td>Rina Kartika, M.Pd</td>
+                        <td>SMA</td>
+                    </tr>
+                    <tr>
+                        <td>Sabtu</td>
+                        <td>10:00 - 11:30</td>
+                        <td>IPA Terpadu</td>
+                        <td>Joko Widodo, S.Pd</td>
+                        <td>SMP</td>
+                    </tr>
+                    <tr>
+                        <td>Sabtu</td>
+                        <td>14:00 - 15:30</td>
+                        <td>Try Out & Review</td>
+                        <td>Tim EduSmart</td>
+                        <td>Semua</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Testimoni Siswa</h2>
+            <p class="section-subtitle">Dengar langsung dari siswa yang telah merasakan manfaat belajar di EduSmart</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "EduSmart sangat membantu saya memahami pelajaran yang sulit. Guru-gurunya sabar dan metode pembelajarannya mudah dipahami. Nilai matematika saya naik drastis!"
+                    </p>
+                    <div class="testimonial-author">- Andi Pratama, Kelas 11 IPA</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "Jadwal fleksibel EduSmart cocok banget dengan aktivitas sekolah saya. Live classnya interaktif dan bisa tanya jawab langsung sama guru. Recommended banget!"
+                    </p>
+                    <div class="testimonial-author">- Sari Dewi, Kelas 9 SMP</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "Berkat bimbingan di EduSmart, saya berhasil masuk PTN impian. Bank soalnya lengkap dan try out-nya mirip dengan soal UTBK. Terima kasih EduSmart!"
+                    </p>
+                    <div class="testimonial-author">- Rahman Hakim, Alumni 2023</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EduSmart</h3>
+                    <p>Platform bimbingan belajar online terpercaya dengan metode pembelajaran interaktif dan guru berkualitas.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987c6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.324-1.297L3.182 17.633c1.297 1.297 3.091 2.1 5.091 2.1c3.943 0 7.141-3.198 7.141-7.141c0-1.983-.803-3.777-2.1-5.074L11.372 9.46c.807.876 1.297 2.027 1.297 3.324c0 2.65-2.146 4.796-4.796 4.796z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <ul>
+                        <li>📧 info@edusmart.co.id</li>
+                        <li>📱 +62 821-1234-5678</li>
+                        <li>💬 WhatsApp: +62 821-1234-5678</li>
+                        <li>🕒 Senin - Sabtu: 08:00 - 21:00</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Alamat</h3>
+                    <p>
+                        Gedung EduSmart Center<br>
+                        Jl. Pendidikan No. 123<br>
+                        Jakarta Selatan 12345<br>
+                        DKI Jakarta, Indonesia
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Layanan</h3>
+                    <ul>
+                        <li>Bimbel Online SD</li>
+                        <li>Bimbel Online SMP</li>
+                        <li>Bimbel Online SMA</li>
+                        <li>Persiapan UTBK</li>
+                        <li>Try Out Online</li>
+                        <li>Konsultasi Akademik</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 EduSmart. Semua hak cipta dilindungi undang-undang.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
